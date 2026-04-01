@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HDFC Paper Trade Tracker</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- HEADER -->
+    <header>
+      <div class="brand">
+        <span class="ticker-tag">NSE: HDFCBANK · Paper Trade</span>
+        <h1>Trade <span>Tracker</span></h1>
+        <p class="subtitle">30-DAY CHALLENGE · START: APR 01, 2026 · CAPITAL: ₹5,00,000</p>
+      </div>
+      <div class="day-badge">
+        <div class="num" id="dayCount">0</div>
+        <div class="label">Days Traded</div>
+      </div>
+    </header>
+
+    <!-- PROGRESS BAR -->
+    <div class="progress-section">
+      <div class="progress-label">
+        <span>30-Day Challenge Progress</span>
+        <strong id="progressPct">0%</strong>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill" style="width:0%"></div>
+      </div>
+    </div>
+
+    <!-- STATS GRID -->
+    <div class="stats-grid">
+      <div class="stat-card green">
+        <div class="stat-label">Total P&amp;L</div>
+        <div class="stat-value neutral" id="totalPnl">₹0</div>
+        <div class="stat-sub" id="totalPnlPct">0.00% return</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Win Rate</div>
+        <div class="stat-value accent" id="winRate">0%</div>
+        <div class="stat-sub" id="winLossCount">0W / 0L</div>
+      </div>
+      <div class="stat-card green">
+        <div class="stat-label">Best Trade</div>
+        <div class="stat-value positive" id="bestTrade">₹0</div>
+        <div class="stat-sub">single trade</div>
+      </div>
+      <div class="stat-card red">
+        <div class="stat-label">Worst Trade</div>
+        <div class="stat-value negative" id="worstTrade">₹0</div>
+        <div class="stat-sub">single trade</div>
+      </div>
+      <div class="stat-card yellow">
+        <div class="stat-label">Avg Profit/Day</div>
+        <div class="stat-value neutral" id="avgProfit">₹0</div>
+        <div class="stat-sub">per trade day</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Capital Now</div>
+        <div class="stat-value accent" id="currentCapital">₹5,00,000</div>
+        <div class="stat-sub">virtual balance</div>
+      </div>
+    </div>
+
+    <!-- ENTRY FORM -->
+    <div class="form-section">
+      <div class="form-title">Log a Trade</div>
+      <div class="form-grid">
+        <div class="field">
+          <label for="tradeDate">Date</label>
+          <input type="date" id="tradeDate" />
+        </div>
+        <div class="field">
+          <label for="tradeType">Type</label>
+          <select id="tradeType">
+            <option value="BUY">BUY (Long)</option>
+            <option value="SELL">SELL (Short)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="entryPrice">Entry Price (₹)</label>
+          <input type="number" id="entryPrice" placeholder="e.g. 732.50" step="0.05" />
+        </div>
+        <div class="field">
+          <label for="exitPrice">Exit Price (₹)</label>
+          <input type="number" id="exitPrice" placeholder="e.g. 735.00" step="0.05" />
+        </div>
+        <div class="field">
+          <label for="qty">Qty (Shares)</label>
+          <input type="number" id="qty" placeholder="e.g. 683" value="683" />
+        </div>
+        <div class="field">
+          <label for="charges">Charges (₹)</label>
+          <input type="number" id="charges" placeholder="e.g. 400" value="400" />
+        </div>
+      </div>
+      <div class="field notes-field">
+        <label for="notes">Notes / Reason for Trade</label>
+        <textarea id="notes" placeholder="e.g. Bullish breakout above 732, entered at open. Hit target in 45 min."></textarea>
+      </div>
+      <div class="btn-row">
+        <button class="btn-primary" id="logBtn">+ Log Trade</button>
+        <button class="btn-secondary" id="clearBtn">Clear</button>
+      </div>
+    </div>
+
+    <!-- TRADE LOG TABLE -->
+    <div class="log-section">
+      <div class="log-header">
+        <div class="log-title">Trade Journal</div>
+        <div class="filter-row">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="WIN">Wins</button>
+          <button class="filter-btn" data-filter="LOSS">Losses</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Date</th>
+              <th>Type</th>
+              <th>Entry</th>
+              <th>Exit</th>
+              <th>Qty</th>
+              <th>Gross P&amp;L</th>
+              <th>Charges</th>
+              <th>Net P&amp;L</th>
+              <th>Result</th>
+              <th>Notes</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="tradeBody"></tbody>
+        </table>
+        <div class="empty-state" id="emptyState">
+          <div class="icon">📋</div>
+          <p>No trades logged yet.<br />First trade starts April 1, 2026 — good luck!</p>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /container -->
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
